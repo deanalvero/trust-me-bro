@@ -1,4 +1,4 @@
-rootProject.name = "TrustMeBro"
+rootProject.name = "Nutshop"
 
 pluginManagement {
     repositories {

@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -10,17 +11,23 @@ kotlin {
         jvmTarget = JvmTarget.JVM_11
     }
 }
+
 dependencies {
     implementation(project(":app:shared"))
-
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
     implementation(libs.androidx.activity.compose)
-
-    implementation(libs.compose.uiToolingPreview)
-    debugImplementation(libs.compose.uiTooling)
+    implementation(libs.androidx.datastore)
+    implementation(libs.androidx.datastore.tink)
+    implementation(libs.tink.android)
+    implementation(libs.kotlinx.serialization.json)
+    androidTestImplementation(libs.androidx.testRunner)
+    androidTestImplementation(libs.androidx.testExtJunit)
+    androidTestImplementation(libs.compose.uiTestJunit4)
 }
 
 android {
-    namespace = "io.github.deanalvero.trustmebro"
+    namespace = "io.github.deanalvero.nutshop"
     compileSdk {
         version = release(libs.versions.android.compileSdk.get().toInt()) {
             minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
@@ -28,11 +35,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.deanalvero.trustmebro"
+        applicationId = "io.github.deanalvero.nutshop"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     packaging {
         resources {
@@ -41,7 +49,8 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -3,14 +3,14 @@ plugins {
     alias(libs.plugins.ktor)
 }
 
-group = "io.github.deanalvero.trustmebro"
+group = "io.github.deanalvero.nutshop"
 version = "1.0.0"
 application {
-    mainClass = "io.github.deanalvero.trustmebro.ApplicationKt"
+    mainClass = "io.github.deanalvero.nutshop.server.ApplicationKt"
 }
 
 dependencies {
-    api(project(":core"))
+    implementation(project(":core"))
     implementation(libs.logback)
     implementation(libs.ktor.serverCore)
     implementation(libs.ktor.serverNetty)
